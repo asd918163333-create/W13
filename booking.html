@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE 預約訊息產生器 - Anna精緻寵物沙龍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b08968;
+      --primary-dark: #7f5539;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text-main: #3d312a;
+      --text-muted: #7a6a5f;
+      --border: #e8dfd5;
+      --shadow: 0 8px 24px rgba(61, 49, 42, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f5efe6 0%, #ede3d6 100%);
+      padding: 28px 20px;
+      border-bottom: 1px solid #dfd3c3;
+      margin-bottom: 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover { background: var(--primary); }
+
+    .output-area {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .output-area textarea {
+      background: #f5efe6;
+      border: 1px solid #dfd3c3;
+      min-height: 170px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      padding: 10px 20px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary-dark);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .copy-msg {
+      margin-left: 12px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="index.html">← 回 Anna精緻寵物沙龍 首頁</a>
+      <h1>LINE 預約訊息產生器</h1>
+      <p class="subtitle">填寫資料後自動產生預約文字，複製貼給 LINE（@annasalon）即可預約</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ownerName">飼主稱呼</label>
+          <input type="text" id="ownerName" placeholder="例如：王小姐">
+        </div>
+
+        <div class="form-group">
+          <label for="petName">毛孩名字</label>
+          <input type="text" id="petName" placeholder="例如：麻糬">
+        </div>
+
+        <div class="form-group">
+          <label for="petType">犬／貓</label>
+          <select id="petType">
+            <option value="狗狗">狗狗</option>
+            <option value="貓咪">貓咪</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="petWeight">體重（公斤）</label>
+          <input type="text" id="petWeight" placeholder="例如：4.5 公斤">
+        </div>
+
+        <div class="form-group full">
+          <label for="service">想預約的服務</label>
+          <input type="text" id="service" placeholder="例如：造型剪毛 + 頂級 SPA 泡澡">
+        </div>
+
+        <div class="form-group full">
+          <label for="dateTime">期望預約日期與時段</label>
+          <input type="text" id="dateTime" placeholder="例如：本週六 下午 2:00">
+        </div>
+
+        <div class="form-group full">
+          <label for="note">備註（例如：怕生、皮膚敏感等）</label>
+          <input type="text" id="note" placeholder="選填">
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generateText()">產生預約訊息</button>
+
+      <div class="output-area" id="outputArea">
+        <label for="resultText">產生結果（可直接複製傳送至 LINE @annasalon）：</label>
+        <textarea id="resultText" readonly></textarea>
+        <button class="btn-copy" onclick="copyText()">一鍵複製文字</button>
+        <span class="copy-msg" id="copyMsg"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateText() {
+      const owner = document.getElementById('ownerName').value.trim() || '（未填寫）';
+      const pet = document.getElementById('petName').value.trim() || '（未填寫）';
+      const type = document.getElementById('petType').value;
+      const weight = document.getElementById('petWeight').value.trim() || '（未填寫）';
+      const service = document.getElementById('service').value.trim() || '（未填寫）';
+      const dateTime = document.getElementById('dateTime').value.trim() || '（未填寫）';
+      const note = document.getElementById('note').value.trim() || '無';
+
+      const msg =
+`您好，我想預約【Anna精緻寵物沙龍】：
+・飼主稱呼：${owner}
+・毛孩名字：${pet}（${type}／${weight}）
+・預約服務：${service}
+・期望時段：${dateTime}
+・備註事項：${note}
+請問這個時段方便預約嗎？謝謝！`;
+
+      document.getElementById('resultText').value = msg;
+      document.getElementById('outputArea').style.display = 'block';
+      document.getElementById('copyMsg').textContent = '';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('resultText');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        document.getElementById('copyMsg').textContent = '已複製到剪貼簿！';
+      });
+    }
+  </script>
+</body>
+</html>

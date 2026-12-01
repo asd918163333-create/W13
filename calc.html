@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美容費用試算 - Anna精緻寵物沙龍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b08968;
+      --primary-dark: #7f5539;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text-main: #3d312a;
+      --text-muted: #7a6a5f;
+      --border: #e8dfd5;
+      --shadow: 0 8px 24px rgba(61, 49, 42, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f5efe6 0%, #ede3d6 100%);
+      padding: 28px 20px;
+      border-bottom: 1px solid #dfd3c3;
+      margin-bottom: 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fdfbf8;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-dark);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover { background: var(--primary); }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #f5efe6;
+      border-radius: 14px;
+      border: 1px solid #dfd3c3;
+      text-align: center;
+      display: none;
+    }
+
+    .result-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+
+    .result-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="index.html">← 回 Anna精緻寵物沙龍 首頁</a>
+      <h1>美容費用試算</h1>
+      <p class="subtitle">輸入毛孩體重並選擇服務，快速試算預估費用</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="petType">毛孩類型</label>
+        <select id="petType">
+          <option value="dog">狗狗</option>
+          <option value="cat">貓咪</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="weight">毛孩體重（公斤）</label>
+        <input type="number" id="weight" min="0.5" max="60" step="0.5" placeholder="例如：5">
+      </div>
+
+      <div class="form-group">
+        <label>選擇服務項目</label>
+        <div class="checkbox-list">
+          <label class="checkbox-item">
+            <input type="checkbox" id="svcBath" checked>
+            <span>基礎洗護（含剪指甲、清耳朵、足底毛修剪）</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="svcTrim">
+            <span>造型剪毛（依犬貓體型與造型客製）</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="svcSpa">
+            <span>頂級 SPA 泡澡（深層放鬆與毛髮保濕）</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="svcSkin">
+            <span>專業皮膚養護（植萃舒緩修護）</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="calculatePrice()">開始試算</button>
+
+      <div class="result-box" id="resultBox">
+        <div>預估美容費用</div>
+        <div class="result-price" id="resultPrice">NT$ 0</div>
+        <div class="result-note" id="resultDetail"></div>
+        <div class="result-note" style="margin-top: 8px;">※ 實際費用將依現場毛量、打結程度與美容師評估為準（採全預約制）。</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function calculatePrice() {
+      const petType = document.getElementById('petType').value;
+      const weight = parseFloat(document.getElementById('weight').value);
+
+      if (isNaN(weight) || weight <= 0) {
+        alert('請輸入正確的毛孩體重（公斤）喔！');
+        return;
+      }
+
+      const svcBath = document.getElementById('svcBath').checked;
+      const svcTrim = document.getElementById('svcTrim').checked;
+      const svcSpa = document.getElementById('svcSpa').checked;
+      const svcSkin = document.getElementById('svcSkin').checked;
+
+      if (!svcBath && !svcTrim && !svcSpa && !svcSkin) {
+        alert('請至少勾選一項服務項目！');
+        return;
+      }
+
+      let total = 0;
+      const items = [];
+
+      // 依體重計算基礎級距
+      let tierExtra = 0;
+      if (weight > 5 && weight <= 12) tierExtra = 250;
+      else if (weight > 12 && weight <= 25) tierExtra = 550;
+      else if (weight > 25) tierExtra = 900;
+
+      if (svcBath) {
+        const bathBase = petType === 'cat' ? 800 : 600;
+        total += bathBase + tierExtra;
+        items.push('基礎洗護');
+      }
+      if (svcTrim) {
+        const trimBase = petType === 'cat' ? 700 : 600;
+        total += trimBase + Math.round(tierExtra * 0.6);
+        items.push('造型剪毛');
+      }
+      if (svcSpa) {
+        total += 450;
+        items.push('頂級 SPA 泡澡');
+      }
+      if (svcSkin) {
+        total += 400;
+        items.push('專業皮膚養護');
+      }
+
+      document.getElementById('resultPrice').textContent = 'NT$ ' + total.toLocaleString();
+      document.getElementById('resultDetail').textContent =
+        (petType === 'cat' ? '貓咪' : '狗狗') + ' · ' + weight + ' 公斤 · 已選：' + items.join('、');
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
